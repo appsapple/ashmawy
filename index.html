@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لعبة دفتر عشماوي — تحقيق بوليسي مصري</title>
+  <meta name="description" content="قبل الفجر بساعة، افتح ملف القضية واكشف الغلطة قبل تنفيذ الحكم! متاحة مجاناً على الآيفون والأندرويد.">
+
+  <!-- Open Graph / Facebook Reels Product Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="لعبة دفتر عشماوي">
+  <meta property="og:title" content="لعبة دفتر عشماوي — امسك الغلطة قبل الفجر">
+  <meta property="og:description" content="لعبة تحقيق بوليسي مصرية 1948 — راجع ملفات القضايا، اكشف شهادة الزور، وقرّر قبل الفجر! حمّلها مجاناً الآن.">
+  <meta property="og:url" content="https://appsapple.github.io/ashmawy/">
+  <meta property="og:image" content="https://appsapple.github.io/ashmawy/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ar_EG">
+
+  <!-- Twitter / X / WhatsApp -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="لعبة دفتر عشماوي — امسك الغلطة قبل الفجر">
+  <meta name="twitter:description" content="لعبة تحقيق بوليسي مصرية — افتح ملف القضية واكشف الغلطة قبل الفجر.">
+  <meta name="twitter:image" content="https://appsapple.github.io/ashmawy/og-card.jpg">
+
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+
+  <!-- Instant Smart Device Auto-Redirect (iOS -> App Store, Android -> Google Play) -->
+  <script>
+    (function () {
+      var IOS_URL = "https://apps.apple.com/app/id6836543486";
+      var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.appsapple.ashmawy";
+
+      var params = new URLSearchParams(window.location.search);
+      var stay = params.get("stay") === "1";
+
+      var ua = navigator.userAgent || navigator.vendor || window.opera || "";
+      var isIOS = /iPad|iPhone|iPod/i.test(ua) ||
+                  (/Macintosh/i.test(ua) && typeof navigator.maxTouchPoints === "number" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+
+      if (isIOS) {
+        document.documentElement.classList.add("plat-ios");
+        if (!stay) {
+          window.location.replace(IOS_URL);
+        }
+      } else if (isAndroid) {
+        document.documentElement.classList.add("plat-android");
+        if (!stay) {
+          window.location.replace(ANDROID_URL);
+        }
+      }
+    })();
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1b1f2e 0%, #0b0d14 68%);
+      color: #fff8e7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(18, 22, 34, 0.92);
+      border: 1.5px solid rgba(255, 212, 59, 0.35);
+      border-radius: 26px;
+      padding: 32px 24px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
+      border: 2.5px solid #ffd43b;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: #ffd43b;
+      letter-spacing: 0.2px;
+    }
+    .sub {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #c9cfd8;
+    }
+    .status {
+      display: none;
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #ffd43b;
+    }
+    .plat-ios .status-ios,
+    .plat-android .status-android { display: block; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 18px;
+      margin: 10px 0;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-ios {
+      background: #ffffff;
+      color: #0b0d14;
+    }
+    .btn-android {
+      background: #ffd43b;
+      color: #0b0d14;
+    }
+    /* Respect platform store rules: on iOS never show Android store button; on Android show Android first */
+    .plat-ios .btn-android { display: none; }
+    .plat-android .btn-ios { display: none; }
+    .foot {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #7c8494;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="./icon.png" alt="لعبة دفتر عشماوي" width="120" height="120">
+    <h1>لعبة دفتر عشماوي</h1>
+    <p class="sub">قبل الفجر بساعة… افتح ملف القضية واكشف الغلطة قبل تنفيذ الحكم.</p>
+
+    <p class="status status-ios">جاري تحويلك تلقائياً إلى App Store…</p>
+    <p class="status status-android">جاري تحويلك تلقائياً إلى Google Play…</p>
+
+    <a class="btn btn-ios" href="https://apps.apple.com/app/id6836543486">
+      <span>تحميل للآيفون — App Store</span>
+    </a>
+    <a class="btn btn-android" href="https://play.google.com/store/apps/details?id=com.appsapple.ashmawy">
+      <span>تحميل للأندرويد — Google Play</span>
+    </a>
+
+    <div class="foot">تحويل ذكي تلقائي حسب نوع جهازك</div>
+  </main>
+</body>
+</html>
