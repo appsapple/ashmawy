@@ -25,7 +25,7 @@
   <link rel="icon" type="image/png" href="./icon.png">
   <link rel="apple-touch-icon" href="./icon.png">
 
-  <!-- v5 Smart Router: 0ms Auto-Redirect everywhere EXCEPT TikTok WebView -->
+  <!-- v6 Smart Router: 0ms Auto-Redirect everywhere EXCEPT TikTok WebView -->
   <script>
     (function () {
       var IOS_URL = "https://apps.apple.com/app/id6836543486";
@@ -46,14 +46,16 @@
                      /tiktok\.com/i.test(ref) ||
                      (isIOS && !/Safari/i.test(ua) && !isOtherKnownApp);
 
+      window.__ASHMAWY = { isIOS: isIOS, isAndroid: isAndroid, isTikTok: isTikTok };
+
       if (isIOS) document.documentElement.classList.add("plat-ios");
       else if (isAndroid) document.documentElement.classList.add("plat-android");
       if (isTikTok) document.documentElement.classList.add("in-tiktok");
 
       if (stay) return;
 
-      // ALL platforms EXCEPT TikTok (Facebook, Instagram, WhatsApp, YouTube, Safari, Chrome, any browser):
-      // Instant automatic redirect straight to App Store / Google Play — identical to v1!
+      // ALL platforms EXCEPT TikTok (Facebook, Instagram, WhatsApp, YouTube, Safari, Chrome, etc.):
+      // Instant automatic redirect straight to App Store / Google Play!
       if (!isTikTok) {
         if (isIOS) {
           window.location.replace(IOS_URL);
@@ -61,8 +63,6 @@
           window.location.replace(ANDROID_URL);
         }
       }
-      // Inside TikTok WebView: DO NOT fire automatic JS redirect (avoids "Action can't be completed" popup!).
-      // Instead show the big native HTTPS target="_blank" button with zero JS hijack.
     })();
   </script>
 
@@ -77,35 +77,35 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
       text-align: center;
     }
     .card {
       width: 100%;
       max-width: 420px;
-      background: rgba(18, 22, 34, 0.94);
+      background: rgba(18, 22, 34, 0.95);
       border: 1.5px solid rgba(255, 212, 59, 0.42);
       border-radius: 26px;
-      padding: 32px 24px 28px;
+      padding: 28px 22px 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
     .icon {
-      width: 120px;
-      height: 120px;
-      border-radius: 28px;
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
       border: 2.5px solid #ffd43b;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
+      margin: 0 0 6px;
+      font-size: 27px;
       color: #ffd43b;
     }
     .sub {
-      margin: 0 0 22px;
+      margin: 0 0 20px;
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.65;
       color: #c9cfd8;
     }
     .btn {
@@ -113,70 +113,316 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 18px 20px;
+      padding: 17px 18px;
       margin: 10px 0;
       border-radius: 16px;
       text-decoration: none;
       font-weight: 800;
-      font-size: 19px;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
       transition: transform 0.12s ease;
     }
     .btn:active { transform: scale(0.98); }
     .btn-ios {
       background: #ffffff;
       color: #0b0d14;
-      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.2);
     }
     .btn-android {
       background: #ffd43b;
       color: #0b0d14;
       box-shadow: 0 10px 28px rgba(255, 212, 59, 0.34);
     }
-    @keyframes pulseBtn {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-    .in-tiktok .btn { animation: pulseBtn 1.8s ease-in-out infinite; }
     .plat-ios .btn-android { display: none; }
     .plat-android .btn-ios { display: none; }
-    .tt-tip {
+
+    /* Inline clear 2-step guide box visible inside TikTok */
+    .guide-box {
       display: none;
-      margin-top: 16px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: rgba(255, 212, 59, 0.10);
-      border: 1px solid rgba(255, 212, 59, 0.28);
-      font-size: 13px;
-      line-height: 1.65;
-      color: #e5d7a3;
+      margin-top: 18px;
+      padding: 16px 15px;
+      border-radius: 16px;
+      background: rgba(255, 212, 59, 0.11);
+      border: 1.5px solid rgba(255, 212, 59, 0.45);
+      text-align: right;
     }
-    .in-tiktok .tt-tip { display: block; }
+    .in-tiktok .guide-box { display: block; }
+    .guide-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffd43b;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #fff8e7;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffd43b;
+      color: #0b0d14;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .kbd {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-weight: 900;
+      color: #ffd43b;
+      letter-spacing: 1px;
+    }
+    .copy-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff8e7;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .copy-btn.copied {
+      background: rgba(46, 204, 113, 0.22);
+      border-color: #2ecc71;
+      color: #a8f5c7;
+    }
     .foot {
       margin-top: 16px;
       font-size: 12px;
       color: #7c8494;
     }
+
+    /* Prominent Full-Screen Alarm Overlay if user taps the button & TikTok blocks it */
+    .alarm-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(6, 8, 14, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 20px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .alarm-overlay.show { display: flex; }
+    .corner-pointer {
+      position: fixed;
+      top: 10px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .arrow-badge {
+      background: #e03131;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 2px solid #ffd43b;
+      box-shadow: 0 6px 20px rgba(224, 49, 49, 0.55);
+      animation: bounceUp 0.9s ease-in-out infinite;
+    }
+    @keyframes bounceUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .alarm-card {
+      width: 100%;
+      max-width: 390px;
+      background: #141928;
+      border: 2px solid #ffd43b;
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: right;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+    }
+    .alarm-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .alarm-pill {
+      display: inline-block;
+      background: #e03131;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .alarm-head h2 {
+      margin: 0;
+      font-size: 21px;
+      color: #ffd43b;
+      line-height: 1.45;
+    }
+    .alarm-head p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #c9cfd8;
+      line-height: 1.55;
+    }
+    .close-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #9aa3b2;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <main class="card">
-    <img class="icon" src="./icon.png" alt="لعبة دفتر عشماوي" width="120" height="120">
+    <img class="icon" src="./icon.png" alt="لعبة دفتر عشماوي" width="112" height="112">
     <h1>لعبة دفتر عشماوي</h1>
     <p class="sub">قبل الفجر بساعة… افتح ملف القضية واكشف الغلطة قبل تنفيذ الحكم.</p>
 
-    <!-- Pure native HTTPS target="_blank" links with ZERO custom-scheme or JS hijacking -->
-    <a class="btn btn-ios" href="https://apps.apple.com/app/id6836543486" target="_blank" rel="noopener">
+    <a id="btnIos" class="btn btn-ios" href="https://apps.apple.com/app/id6836543486" target="_blank" rel="noopener">
       <span>تحميل للآيفون — App Store</span>
     </a>
-    <a class="btn btn-android" href="https://play.google.com/store/apps/details?id=com.appsapple.ashmawy" target="_blank" rel="noopener">
+    <a id="btnAndroid" class="btn btn-android" href="https://play.google.com/store/apps/details?id=com.appsapple.ashmawy" target="_blank" rel="noopener">
       <span>تحميل للأندرويد — Google Play</span>
     </a>
 
-    <div class="tt-tip">
-      لو ظهر تنبيه من تيك توك: اضغط <b>⋯</b> فوق واختار <b>«الفتح في المتصفح»</b> وهيفتح المتجر تلقائياً.
-    </div>
+    <!-- Clear 2-step guide shown automatically inside TikTok -->
+    <section class="guide-box" aria-label="طريقة الفتح من تيك توك">
+      <div class="guide-title">⚠️ لو الزر ما فتحش المتجر جوه تيك توك:</div>
+      <div class="step">
+        <span class="step-num">١</span>
+        <span>اضغط على التلات نقط <span class="kbd">⋯</span> فوق في زاوية الشاشة.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">٢</span>
+        <span>اختار <b>«الفتح في المتصفح»</b> (أو <b>Open in browser</b>) — وهيحوّلك للمتجر تلقائياً فوراً.</span>
+      </div>
+      <button type="button" class="copy-btn" data-copy>📋 أو انسخ رابط التحميل وافتحه في المتصفح</button>
+    </section>
 
     <div class="foot">متاحة مجاناً للآيفون والأندرويد</div>
   </main>
+
+  <!-- Prominent Alarm Modal triggered if user clicks download button and TikTok blocks store launch -->
+  <div id="alarmOverlay" class="alarm-overlay" role="alertdialog" aria-modal="true">
+    <div class="corner-pointer">
+      <div class="arrow-badge">☝️ اضغط ⋯ هنا</div>
+      <div class="arrow-badge">☝️ أو ⋯ هنا</div>
+    </div>
+    <div class="alarm-card">
+      <div class="alarm-head">
+        <span class="alarm-pill">تنبيه مهم لمستخدمي تيك توك</span>
+        <h2>تيك توك مانع فتح المتجر من جوه التطبيق!</h2>
+        <p>عشان تحمّل «لعبة دفتر عشماوي» في ثانيتين، اعمل الخطوتين دول:</p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">١</span>
+        <span>اضغط على التلات نقط <span class="kbd">⋯</span> في أعلى زاوية الشاشة فوق.</span>
+      </div>
+      <div class="step">
+        <span class="step-num">٢</span>
+        <span>اضغط على <b>«الفتح في المتصفح»</b> (<b>Open in browser</b>) وهتفتح صفحة اللعبة في المتجر أوتوماتيك.</span>
+      </div>
+
+      <button type="button" class="copy-btn" data-copy>📋 نسخ رابط اللعبة (لفتحه في سفاري أو كروم)</button>
+      <button type="button" id="closeAlarm" class="close-btn">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var PAGE_URL = "https://appsapple.github.io/ashmawy/";
+      var st = window.__ASHMAWY || {};
+      var overlay = document.getElementById("alarmOverlay");
+      var closeBtn = document.getElementById("closeAlarm");
+
+      function showAlarmIfBlocked() {
+        var left = false;
+        function markLeft() { left = true; }
+        document.addEventListener("visibilitychange", markLeft, { once: true });
+        window.addEventListener("pagehide", markLeft, { once: true });
+        window.addEventListener("blur", markLeft, { once: true });
+
+        // If after 750ms the user is still trapped on this page inside TikTok/WebView, pop up the clear visual guide!
+        setTimeout(function () {
+          if (!left && !document.hidden) {
+            overlay.classList.add("show");
+          }
+        }, 750);
+      }
+
+      ["btnIos", "btnAndroid"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("click", function () {
+          if (st.isTikTok || st.isIOS || st.isAndroid) {
+            showAlarmIfBlocked();
+          }
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function () {
+          overlay.classList.remove("show");
+        });
+      }
+
+      // Copy-link button handler (works in all WebViews)
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          function done() {
+            btn.classList.add("copied");
+            btn.textContent = "✓ تم نسخ الرابط — الصقه في سفاري أو كروم";
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(PAGE_URL).then(done).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+          function fallbackCopy() {
+            var ta = document.createElement("textarea");
+            ta.value = PAGE_URL;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
