@@ -25,6 +25,50 @@
   <link rel="icon" type="image/png" href="./icon.png">
   <link rel="apple-touch-icon" href="./icon.png">
 
+  <!-- Instant Auto-Redirect on ALL platforms except TikTok WebView -->
+  <script>
+    (function () {
+      var IOS_URL = "https://apps.apple.com/app/id6836543486";
+      var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.appsapple.ashmawy";
+
+      var params = new URLSearchParams(window.location.search);
+      var stay = params.get("stay") === "1";
+
+      var ua = navigator.userAgent || navigator.vendor || window.opera || "";
+      var isIOS = /iPad|iPhone|iPod/i.test(ua) ||
+                  (/Macintosh/i.test(ua) && typeof navigator.maxTouchPoints === "number" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+      var isTikTok = /TikTok|BytedanceWebview|musical_ly|Trill/i.test(ua);
+
+      if (isIOS) {
+        document.documentElement.classList.add("plat-ios");
+      } else if (isAndroid) {
+        document.documentElement.classList.add("plat-android");
+      }
+      if (isTikTok) {
+        document.documentElement.classList.add("in-tiktok");
+      }
+
+      if (stay) return;
+
+      // Every platform EXCEPT TikTok (Facebook, Instagram, WhatsApp, YouTube, Safari, Chrome, etc.):
+      // Immediate automatic redirect straight to the native App Store / Google Play!
+      if (!isTikTok) {
+        if (isIOS) {
+          window.location.replace(IOS_URL);
+        } else if (isAndroid) {
+          window.location.replace(ANDROID_URL);
+        }
+      } else if (isAndroid) {
+        // Inside TikTok Android WebView: attempt clean HTTPS Play Store redirect;
+        // if TikTok holds it back, the big native target="_blank" button below opens Play Store in 1 tap.
+        setTimeout(function () {
+          window.location.href = ANDROID_URL;
+        }, 120);
+      }
+    })();
+  </script>
+
   <style>
     * { box-sizing: border-box; }
     body {
@@ -49,8 +93,8 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
     .icon {
-      width: 118px;
-      height: 118px;
+      width: 120px;
+      height: 120px;
       border-radius: 28px;
       border: 2.5px solid #ffd43b;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
@@ -58,7 +102,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      font-size: 27px;
+      font-size: 28px;
       color: #ffd43b;
     }
     .sub {
@@ -72,46 +116,44 @@
       margin: 0 0 14px;
       font-size: 14px;
       color: #ffd43b;
-      font-weight: 600;
+      font-weight: 700;
     }
-    .plat-ios .status-ios,
-    .plat-android .status-android { display: block; }
+    .in-tiktok.plat-ios .status-ios,
+    .in-tiktok.plat-android .status-android { display: block; }
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
       width: 100%;
-      padding: 16px 18px;
+      padding: 18px 20px;
       margin: 10px 0;
-      border-radius: 14px;
+      border-radius: 16px;
       text-decoration: none;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 19px;
       transition: transform 0.12s ease;
     }
     .btn:active { transform: scale(0.98); }
     .btn-ios {
       background: #ffffff;
       color: #0b0d14;
-      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 28px rgba(255, 255, 255, 0.22);
     }
     .btn-android {
       background: #ffd43b;
       color: #0b0d14;
-      box-shadow: 0 8px 24px rgba(255, 212, 59, 0.28);
+      box-shadow: 0 10px 28px rgba(255, 212, 59, 0.34);
     }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .in-tiktok .btn {
+      animation: pulseBtn 1.8s ease-in-out infinite;
+    }
+    /* Strict platform rules: never show Google Play on iOS or App Store on Android */
     .plat-ios .btn-android { display: none; }
     .plat-android .btn-ios { display: none; }
-    .sub-link {
-      display: none;
-      margin-top: 12px;
-      font-size: 13px;
-      color: #9aa3b2;
-      text-decoration: underline;
-    }
-    .plat-ios .sub-ios,
-    .plat-android .sub-android { display: inline-block; }
     .foot {
       margin-top: 18px;
       font-size: 12px;
@@ -121,107 +163,22 @@
 </head>
 <body>
   <main class="card">
-    <img class="icon" src="./icon.png" alt="لعبة دفتر عشماوي" width="118" height="118">
+    <img class="icon" src="./icon.png" alt="لعبة دفتر عشماوي" width="120" height="120">
     <h1>لعبة دفتر عشماوي</h1>
     <p class="sub">قبل الفجر بساعة… افتح ملف القضية واكشف الغلطة قبل تنفيذ الحكم.</p>
 
-    <p class="status status-ios" id="statusIos">اضغط الزر لفتح App Store مباشرة 👇</p>
-    <p class="status status-android" id="statusAndroid">اضغط الزر لفتح Google Play مباشرة 👇</p>
+    <p class="status status-ios">اضغط هنا لفتح App Store وتحميل اللعبة مجاناً 👇</p>
+    <p class="status status-android">اضغط هنا لفتح Google Play وتحميل اللعبة مجاناً 👇</p>
 
-    <a id="btnIos" class="btn btn-ios" href="https://apps.apple.com/app/id6836543486">
-      <span>تحميل للآيفون — App Store</span>
+    <!-- Pure native HTTPS target="_blank" links: zero JS hijack, works reliably inside TikTok & all WebViews -->
+    <a class="btn btn-ios" href="https://apps.apple.com/app/id6836543486" target="_blank" rel="noopener noreferrer">
+      <span>افتح App Store وحمّل اللعبة</span>
     </a>
-    <a id="btnAndroid" class="btn btn-android" href="https://play.google.com/store/apps/details?id=com.appsapple.ashmawy">
-      <span>تحميل للأندرويد — Google Play</span>
-    </a>
-
-    <a class="sub-link sub-ios" href="https://apps.apple.com/app/id6836543486" target="_blank" rel="noopener">
-      رابط مباشر لـ App Store
-    </a>
-    <a class="sub-link sub-android" href="https://play.google.com/store/apps/details?id=com.appsapple.ashmawy" target="_blank" rel="noopener">
-      رابط مباشر لـ Google Play
+    <a class="btn btn-android" href="https://play.google.com/store/apps/details?id=com.appsapple.ashmawy" target="_blank" rel="noopener noreferrer">
+      <span>افتح Google Play وحمّل اللعبة</span>
     </a>
 
     <div class="foot">متاحة مجاناً للآيفون والأندرويد</div>
   </main>
-
-  <script>
-    (function () {
-      var APP_STORE_WEB = "https://apps.apple.com/app/id6836543486";
-      var APP_STORE_DEEP = "itms-apps://itunes.apple.com/app/id6836543486";
-
-      var PLAY_WEB = "https://play.google.com/store/apps/details?id=com.appsapple.ashmawy";
-      var PLAY_INTENT = "intent://details?id=com.appsapple.ashmawy#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(PLAY_WEB) + ";end";
-      var PLAY_MARKET = "market://details?id=com.appsapple.ashmawy";
-
-      var params = new URLSearchParams(window.location.search);
-      var stay = params.get("stay") === "1";
-
-      var ua = navigator.userAgent || navigator.vendor || window.opera || "";
-      var isIOS = /iPad|iPhone|iPod/i.test(ua) ||
-                  (/Macintosh/i.test(ua) && typeof navigator.maxTouchPoints === "number" && navigator.maxTouchPoints > 1);
-      var isAndroid = /Android/i.test(ua);
-      var isInApp = /TikTok|BytedanceWebview|musical_ly|Trill|FBAN|FBAV|Instagram|Snapchat|Line\/|MicroMessenger/i.test(ua);
-
-      var btnIos = document.getElementById("btnIos");
-      var btnAndroid = document.getElementById("btnAndroid");
-
-      function fireDeepLink(deepUrl, webFallback) {
-        var didHide = false;
-        function onHide() { didHide = true; }
-        document.addEventListener("visibilitychange", onHide, { once: true });
-        window.addEventListener("pagehide", onHide, { once: true });
-
-        // Trigger native store scheme to break out of TikTok/IG/FB in-app WebView
-        window.location.href = deepUrl;
-
-        // If the WebView blocked the scheme without leaving the page, fall back to HTTPS store URL
-        if (webFallback) {
-          setTimeout(function () {
-            if (!didHide && !document.hidden) {
-              window.location.href = webFallback;
-            }
-          }, 1200);
-        }
-      }
-
-      if (isIOS) {
-        document.documentElement.classList.add("plat-ios");
-        // In-app browsers (TikTok/IG/FB): use itms-apps:// on tap to break straight into native App Store!
-        btnIos.href = isInApp ? APP_STORE_DEEP : APP_STORE_WEB;
-        btnIos.addEventListener("click", function (e) {
-          if (isInApp) {
-            e.preventDefault();
-            fireDeepLink(APP_STORE_DEEP, APP_STORE_WEB);
-          }
-        });
-        if (!stay) {
-          if (isInApp) {
-            // Try immediate breakout via itms-apps://; if TikTok requires user tap, the big button is already right there!
-            setTimeout(function () { window.location.href = APP_STORE_DEEP; }, 120);
-          } else {
-            window.location.replace(APP_STORE_WEB);
-          }
-        }
-      } else if (isAndroid) {
-        document.documentElement.classList.add("plat-android");
-        // Android intent:// breaks straight out of TikTok/FB/IG WebView into the real Google Play app!
-        btnAndroid.href = PLAY_INTENT;
-        btnAndroid.addEventListener("click", function (e) {
-          if (isInApp) {
-            e.preventDefault();
-            fireDeepLink(PLAY_INTENT, PLAY_MARKET);
-          }
-        });
-        if (!stay) {
-          if (isInApp) {
-            setTimeout(function () { window.location.href = PLAY_INTENT; }, 120);
-          } else {
-            window.location.replace(PLAY_WEB);
-          }
-        }
-      }
-    })();
-  </script>
 </body>
 </html>
